@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>90-Day DSA Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">⌘</span><span>DSA TRACKER</span></div>
+      <button class="nav-link active" id="dashboardNav" type="button">
+        <span>▦</span> Dashboard
+      </button>
+      <div class="sidebar-label">90-DAY ROADMAP</div>
+      <nav id="moduleNav" aria-label="DSA modules"></nav>
+      <div class="sidebar-footer">90 days · 360 assignments</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="mobile-header">
+        <button id="menuToggle" class="icon-button" aria-label="Toggle navigation">☰</button>
+        <strong>DSA TRACKER</strong>
+      </header>
+
+      <section id="dashboardView" class="view">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">YOUR LEARNING JOURNEY</p>
+            <h1>Dashboard</h1>
+            <p class="muted">A simple overview of your daily DSA practice.</p>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card">
+            <div class="stat-icon blue">✓</div>
+            <p class="stat-label">Problems solved</p>
+            <div class="stat-value" id="solvedCount">0</div>
+            <p class="stat-foot">Out of 360 assignments</p>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon orange">♨</div>
+            <p class="stat-label">Current streak</p>
+            <div class="stat-value"><span id="streakCount">0</span><small> days</small></div>
+            <p class="stat-foot">Consecutive days with at least one solve</p>
+          </article>
+        </div>
+
+        <section class="bubble-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>DSA topic map</h2>
+              <p class="muted">Bubble size reflects the number of assignments. Colour reflects completion.</p>
+            </div>
+            <span class="chart-hint">Select a bubble to open its module</span>
+          </div>
+          <div class="bubble-wrap">
+            <svg id="bubbleChart" viewBox="0 0 900 540" role="img"
+                 aria-label="Interactive bubble chart showing progress in DSA topics"></svg>
+          </div>
+          <div class="legend">
+            <span><i class="legend-dot not-started"></i>Not started</span>
+            <span><i class="legend-dot in-progress"></i>In progress</span>
+            <span><i class="legend-dot complete"></i>Completed</span>
+          </div>
+        </section>
+      </section>
+
+      <section id="dayView" class="view hidden">
+        <button class="back-button" id="backToDashboard" type="button">← Dashboard</button>
+        <div class="page-heading day-heading">
+          <div>
+            <p class="eyebrow" id="dayModuleLabel">MODULE</p>
+            <h1 id="dayTitle">Day 1</h1>
+            <p class="muted" id="dayTopic">Topic</p>
+          </div>
+          <div class="day-counter" id="dayCounter">0 / 4 completed</div>
+        </div>
+        <div class="day-progress-track"><div id="dayProgressBar"></div></div>
+        <div id="questionList" class="question-list"></div>
+        <p class="muted small-note">Open a problem on LeetCode, then tick it here when you have solved it.</p>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
